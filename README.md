@@ -1,6 +1,12 @@
 # Vitamin
 
-Vitamin is a mentorship pilot application built with Vinext. Railway runs the Node application, while Supabase provides passwordless authentication and PostgreSQL.
+Vitamin is a mentorship pilot for finding mentors and requesting help. Users can sign in without a password, browse mentors, and send structured help requests.
+
+## Architecture
+
+- **Application:** TypeScript and React on Vinext. Railway runs the Node deployment.
+- **Identity:** Supabase Auth handles passwordless sign-in and the authentication callback.
+- **Data:** Server routes handle application authorization and access PostgreSQL. Railway applies migrations at startup under an advisory lock, then checks database connectivity through `/api/health`.
 
 ## Railway deployment
 
@@ -23,6 +29,8 @@ The application connects to PostgreSQL only from server routes. Public and authe
 
 ## Local development
 
-Copy `.env.example` to `.env.local`, supply a Supabase development project, and run `npm run dev`. Without `DATABASE_URL`, local development continues to use the existing Cloudflare D1 binding.
+Use Node.js 22.13 or newer and a Supabase development project. Install dependencies, copy `.env.example` to `.env.local`, and fill in the development database and Supabase settings. Then run `npm run dev`. The example sets `SITE_URL` to `http://localhost:3000`. If you omit `DATABASE_URL`, the local application uses the existing Cloudflare D1 binding.
+
+Run `npm run check` for lint and TypeScript checks, and `npm run build` to build the application.
 
 Before a production release, review the pilot privacy and terms text with qualified counsel.
