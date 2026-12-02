@@ -8,6 +8,10 @@ Vitamin is a mentorship pilot for finding mentors and requesting help. Users can
 - **Identity:** Supabase Auth handles passwordless sign-in and the authentication callback.
 - **Data:** Server routes handle application authorization and access PostgreSQL. Railway applies migrations at startup under an advisory lock, then checks database connectivity through `/api/health`.
 
+## Trace a request
+
+Start with the [passwordless sign-in route](app/api/auth/sign-in/route.ts) and [authentication callback](app/auth/callback/route.ts). The [mentor discovery endpoint](app/api/mentors/route.ts) lists available mentors. The [help request endpoint](app/api/requests/route.ts) handles request creation and listing. The [PostgreSQL migration](postgres/migrations/0001_vitamin.sql) defines the tables used by the Railway deployment.
+
 ## Railway deployment
 
 1. Create a Supabase project and copy its session-pooler connection string.
